@@ -33,7 +33,7 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
 
  ## Integration checks
  
- Use branch `feat/analytics`. Keep the trained demo compact, CPU only, offline, and quick. Set `[tool.uv] package = false`. If PyTorch is necessary use a CPU wheel index with uv. Test `uv run --locked python ../work/studies-1228/audit.py --core`. Default and neighboring settings must have evidence and chart points. Expose impulse response by source and destination in `extra` and document the exact schema. Document source citations, dependencies and data rights. Only use permitted evidence for distribution. Supply original code and validation. Do not edit outside this repository, build UI, edit service.py, or publish.
+ Use branch `feat/analytics`. Keep the trained demo compact, CPU only, offline, and quick. Set `[tool.uv] package = false`. If PyTorch is necessary use a CPU wheel index with uv. Test `uv run --locked python verify_analysis.py --core`. Default and neighboring settings must have evidence and chart points. Expose impulse response by source and destination in `extra` and document the exact schema. Document source citations, dependencies and data rights. Only use permitted evidence for distribution. Supply original code and validation. Do not edit outside this repository, build UI, edit service.py, or publish.
  
  ## Module log
  
@@ -63,9 +63,13 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
    - `uv run --locked pytest -q` → `11 passed`
    - `uv run --locked ruff check .` → `All checks passed!`
    - `uv run --locked ruff format --check .` → clean
-   - `uv run --locked python ../work/studies-1228/audit.py --core` → `PASS news-wake 21.85 sec`, `unchanged []`
+   - `uv run --locked python verify_analysis.py --core` → `PASS news-wake 21.85 sec`, `unchanged []`
  - **Limitations:** Kraken single-venue spot EUR/USD liquidity and 10s bar resolution; Dukascopy HTTP 503 and BLS HTTP 403 excluded without bypass; single-exponential kernel leaves mild residual KS deviation (`D ≈ 0.11`) from heavy-tailed/FOMC press-conference (`+30m`) secondary bursts; co-scheduled 2026 GDP/PCE releases share cluster windows inside category subsets (deduplicated in `all`).
 
 ## Service integration
 
 Verified 819b8c1 with the FastAPI service on 28 December 2026. The 24 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
+
+## Web release
+
+The React and TypeScript application lives in `web/src`. `Experience.tsx` implements the after the announcement view. The dashboard reuses the service parameters in the URL and both downloads. The default response, alternative settings, phone widths, retry behavior and evidence table are exercised in `web/tests`. The release check passed 24 Python tests and 6 browser tests, including all 5 catalog controls. The original brief above records design intent. See [methods](docs/methods.md) for the implemented assumptions.
