@@ -53,11 +53,9 @@ The two-stream Hawkes fit uses official release times and jumps in ten-second Kr
 
 [Methods and provenance](docs/methods.md) describe the inputs, split, model assumptions, validation and limitations. To rebuild the evidence, read the source requirements first and then run `uv run --locked python -m engine.build`. A refresh may require network access and can change the reported results. Keep source licenses and attribution with any derivatives.
 
+### What to try
+
 Choose an event stream and compare the estimated response to a normal period as elapsed time increases.
-
-In the paired sample the estimated news-to-jump half-life was 0.80 minutes. The model beat the Poisson benchmark on held-out log likelihood, though residual clustering remained.
-
-The two-stream Hawkes fit uses official release times and jumps in ten-second Kraken EUR/USD bars. For an exponential response with decay β the half-life is ln(2) / β. The venue is a proxy for the broader currency market. Timing alone does not identify a causal effect.
 
 ## How the pieces connect
 
