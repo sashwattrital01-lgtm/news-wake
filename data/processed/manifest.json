@@ -1,0 +1,61 @@
+{
+  "project": "news-wake",
+  "built_at_utc": "2026-12-28T05:26:53.359635+00:00",
+  "date_span": {
+    "start": "2025-01-07",
+    "end": "2026-12-23",
+    "cutoff_utc": "2026-04-30T12:00:00+00:00"
+  },
+  "sources": {
+    "fomc_releases": {
+      "name": "Federal Reserve Board Press Releases JSON",
+      "url": "https://www.federalreserve.gov/json/ne-press.json",
+      "license": "U.S. Government public domain (17 U.S.C. \u00a7 105)",
+      "timezone_handling": "Published in America/New_York, converted to UTC via zoneinfo/tzdata"
+    },
+    "bea_releases": {
+      "name": "U.S. Bureau of Economic Analysis Release Schedule iCalendar",
+      "url": "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics",
+      "license": "U.S. Government public domain (17 U.S.C. \u00a7 105)",
+      "timezone_handling": "Published in UTC (DTSTART ...Z); cross-checked DST offsets"
+    },
+    "fx_trades": {
+      "name": "Kraken Public Spot Trades API (ZEURZUSD, fiat EUR/USD)",
+      "url": "https://api.kraken.com/0/public/Trades",
+      "license": "Kraken public market data endpoint; derived aggregated jump events only",
+      "fallback_note": "Dukascopy datafeed returned HTTP 503/timeout from this environment; Kraken ZEURZUSD spot trades provide equivalent public sub-second fiat EUR/USD ticks."
+    }
+  },
+  "parameters": {
+    "pre_min": 30,
+    "post_min": 60,
+    "bar_sec": 10,
+    "candidate_z_min": 2.0,
+    "train_fraction": 0.7,
+    "min_trades_per_window": 50,
+    "sigma_floor_bps": 0.25
+  },
+  "counts": {
+    "total": 144,
+    "event": 72,
+    "control": 72,
+    "train": 100,
+    "holdout": 44,
+    "excluded": 0
+  },
+  "exclusions": [],
+  "files": {
+    "releases.json": {
+      "bytes": 37630,
+      "sha256": "00bdc08faeffe3ac0b5be82bf8f66115a8eceaa4a43ce3abe789ec9bc1f68dac"
+    },
+    "windows.json": {
+      "bytes": 1005749,
+      "sha256": "ad2668ec3b329db519fe5842c5f1e3a3398a859a9598bf3f1403ea400e8ba1d8"
+    },
+    "eda.json": {
+      "bytes": 1223,
+      "sha256": "ca25680daac773a6b07f1e27ad704073e059feacccb0d41d3aeeda56dd818700"
+    }
+  }
+}

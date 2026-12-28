@@ -1,0 +1,52 @@
+{
+  "date_span": {
+    "start": "2025-01-07",
+    "end": "2026-12-23",
+    "cutoff_utc": "2026-04-30T12:00:00+00:00"
+  },
+  "release_counts_by_category": {
+    "trade": 24,
+    "fomc": 16,
+    "gdp": 23,
+    "pce": 23
+  },
+  "window_counts": {
+    "total": 144,
+    "event": 72,
+    "control": 72,
+    "train": 100,
+    "holdout": 44,
+    "excluded": 0
+  },
+  "candidate_jumps_ge_2sigma": 10576,
+  "baseline_sigma_bps": {
+    "global": 0.5081,
+    "by_clock_slot": {
+      "08:30 ET": 0.5226,
+      "10:00 ET": 0.3848,
+      "14:00 ET": 0.3797
+    }
+  },
+  "timing_audit_3sigma": {
+    "pre_release_rate_per_min": 0.1663,
+    "release_min_rate_per_min": 2.3256,
+    "post_10m_rate_per_min": 0.907,
+    "control_rate_per_min": 0.2239,
+    "surge_ratio_at_release": 10.39
+  },
+  "default_hawkes_preview": {
+    "mu": [
+      0.00588,
+      0.05437
+    ],
+    "branching_k10": 3.125,
+    "branching_k11": 0.8799,
+    "half_life_10_min": 0.8037,
+    "half_life_11_min": 3.7872,
+    "spectral_radius": 0.8799,
+    "train_ll_bivariate_jump": -5008.21,
+    "train_ll_univariate_jump": -5160.09,
+    "train_ll_poisson_jump": -7382.7,
+    "irf_k10_total_offspring": 26.029345
+  }
+}

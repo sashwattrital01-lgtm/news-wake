@@ -37,4 +37,31 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
  
  ## Module log
  
- Add analytical handoff here.
+ ### Analytical base (`feat/analytics`, completed 2026-12-28)
+
+ - **Modules:**
+   - `engine/__init__.py`: exports `catalog()` and `analyze(params)`.
+   - `engine/ingest.py`: public ingestion with timeouts, retries, exponential backoff, and raw caching (`data/raw/`): Federal Reserve FOMC JSON (`ne-press.json`), BEA official iCalendar (`online-calendar-subscription.ics`, handling both pre- and post-Feb 2026 GDP titles), and Kraken spot EUR/USD tick trades (`ZEURZUSD`).
+   - `engine/hawkes.py`: exact `O(N)` two-stream exponential Hawkes recursive log-likelihood and analytical gradients (pre-merged windows, multi-start `L-BFGS-B`), homogeneous Poisson baseline, univariate jump Hawkes baseline, matrix Volterra renewal IRF solver across all 4 `(source, destination)` pairs, Leontief total offspring matrix `(I - K)^-1 K`, and Ogata (1988) time-rescaling diagnostics.
+   - `engine/build.py`: repeatable `uv run --locked python -m engine.build` (`--refresh` to re-download), merging overlapping release windows, pairing same-weekday ET-and-UTC exact clock-time control windows inside each split, computing leak-free training-only `1.4826×MAD` scale by ET clock slot, emitting compact `data/processed/{releases,windows,eda,manifest}.json` (`~1.04 MB`, `0` exclusions).
+   - `engine/core.py`: strictly offline `catalog()` and `analyze(params)` with parameter validation (`ValueError`), deterministic cached fitting per `(category, jump_sigma, sample)`, exact exposure-normalized empirical excess curves, and full `extra.impulse_response` output.
+   - `docs/methods.md`: full math, URLs, licensing, Dukascopy HTTP 503 fallback note, `extra.impulse_response` schema, rebuild instructions, and limitations.
+   - `tests/`: `test_hawkes_math.py`, `test_data_integrity.py`, `test_engine_api.py` (`11` tests).
+ - **Data dates & snapshot:** `2025-01-07` to `2026-12-23` (chronological split at `2026-04-30T12:00:00Z`). `86` verified macro releases (`16` FOMC, `23` GDP, `23` PCE, `24` Trade) in `72` non-overlapping event clusters + `72` matched DST-exact control windows (`144` total, `100` train / `44` holdout, `10,576` candidate jumps `≥2σ`).
+ - **Controls (`catalog()["controls"]`):** `category` (`select`: `all|fomc|gdp|pce|trade`, default `all`), `jump_sigma` (`range`: `2.0..4.5` step `0.5`, default `3.0` `σ`), `sample` (`select`: `paired|events_only`, default `paired`), `horizon_min` (`range`: `10..60` step `5`, default `30` `min`), `irf_pair` (`select`: `news_to_jump|jump_to_jump|news_to_news|jump_to_news`, default `news_to_jump`).
+ - **Actual default metrics (`all`, `3.0σ`, `paired`):**
+   - `News→Jump branching`: `3.125 jumps/news` (total infinite-horizon cascading offspring `M₁₀ = 26.03`, `μ₁ = 0.054/min`).
+   - `News→Jump half-life`: `0.80 min` (`Jump→Jump` half-life `3.79 min`).
+   - `Holdout ΔLL vs Poisson`: `+1226.36 nats` (`+51.07 nats` vs univariate jump Hawkes across `800` holdout jumps).
+   - `Spectral radius ρ(K)`: `0.880` (stationary; reverse `jump→news` excitation `0.000`).
+   - Timing audit: release minute `2.3256 jumps/min` vs matched controls `0.2239 jumps/min` (`10.39×` surge).
+ - **Extra schema:** `extra.impulse_response` holds `units`, `horizon_min`, `dt_min`, `output_step_min`, and `pairs.{news_to_news, jump_to_news, news_to_jump, jump_to_jump}` each with `source`, `destination`, `alpha`, `beta`, `half_life_min`, `branching_k`, `total_offspring`, `direct`, and `total` (full schema in `docs/methods.md`).
+ - **No custom FastAPI routes** required (`custom_routes` omitted; common service endpoints suffice).
+ - **Refresh & verification commands:**
+   - `uv sync --python 3.11`
+   - `uv run --locked python -m engine.build` (`--refresh` for live re-fetch)
+   - `uv run --locked pytest -q` → `11 passed`
+   - `uv run --locked ruff check .` → `All checks passed!`
+   - `uv run --locked ruff format --check .` → clean
+   - `uv run --locked python ../work/studies-1228/audit.py --core` → `PASS news-wake 21.85 sec`, `unchanged []`
+ - **Limitations:** Kraken single-venue spot EUR/USD liquidity and 10s bar resolution; Dukascopy HTTP 503 and BLS HTTP 403 excluded without bypass; single-exponential kernel leaves mild residual KS deviation (`D ≈ 0.11`) from heavy-tailed/FOMC press-conference (`+30m`) secondary bursts; co-scheduled 2026 GDP/PCE releases share cluster windows inside category subsets (deduplicated in `all`).
