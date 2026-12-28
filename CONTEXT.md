@@ -65,3 +65,7 @@ Append exact modules and schemas, data dates, refresh commands, actual metrics, 
    - `uv run --locked ruff format --check .` → clean
    - `uv run --locked python ../work/studies-1228/audit.py --core` → `PASS news-wake 21.85 sec`, `unchanged []`
  - **Limitations:** Kraken single-venue spot EUR/USD liquidity and 10s bar resolution; Dukascopy HTTP 503 and BLS HTTP 403 excluded without bypass; single-exponential kernel leaves mild residual KS deviation (`D ≈ 0.11`) from heavy-tailed/FOMC press-conference (`+30m`) secondary bursts; co-scheduled 2026 GDP/PCE releases share cluster windows inside category subsets (deduplicated in `all`).
+
+## Service integration
+
+Verified 819b8c1 with the FastAPI service on 28 December 2026. The 24 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
